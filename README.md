@@ -1,6 +1,6 @@
 # ✈️ TripMate AI — A Multi-Agent Travel Planner with LangGraph & MCP
 
-🔗 **Live Demo:** [https://onrender.com](https://onrender.com)
+🔗 **Live Demo:[** [https://onrender.com](https://onrender.com)](https://tripmate-ai-using-mcp-0qpg.onrender.com)
 
 An open-source AI travel planner that turns a natural-language trip request into a practical travel plan with flight suggestions, hotel ideas, and a day-by-day itinerary. The project uses a multi-agent workflow built with LangGraph, LangChain, FastAPI, and Model Context Protocol (MCP) tools.
 
