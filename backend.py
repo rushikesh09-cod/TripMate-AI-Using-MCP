@@ -56,7 +56,7 @@ llm = ChatGroq(
     model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
     api_key=GROQ_API_KEY,
     temperature=0,
-    max_tokens=2048,
+    max_tokens=4096,
 )
 
 
@@ -105,8 +105,11 @@ def build_grounding_prompt(role: str) -> SystemMessage:
             "the route generally and tell the user to verify on IRCTC instead of guessing. "
             "Do not count overnight flights or overnight trains as hotel nights. "
             "Format every Markdown table row with the exact same number of columns as its "
-            "header, verify that every budget column total matches the exact sum of its "
-            "rows, and avoid emojis."
+            "header. Never use LaTeX math delimiters ($ or $$), and never wrap currency "
+            "symbols or numbers in bold (**) or italics (*) inside Markdown table cells "
+            "(write plain text like ₹1,23,000 or INR 1,23,000). Verify that hotel nights "
+            "match the itinerary, every sub-item calculation equals its row subtotal, and "
+            "the Total row equals the exact sum of all rows. Avoid emojis."
         )
     )
 
@@ -214,9 +217,11 @@ Format the final answer clearly using these sections:
 7. Final Recommendations
 
 Important:
-- Be clear and practical.
+- Be clear, concise, and practical so all 7 sections complete cleanly without truncation.
 - Mention that live flight API may not provide ticket prices if pricing is unavailable.
 - Include weather-based travel advice.
+- In Section 6 (Estimated Budget), write all currency amounts in plain text with commas (e.g., INR 33,200 or ₹33,200). Do NOT use **bold**, *italics*, or $ math formatting inside table cells.
+- Double-check that the number of hotel nights matches the itinerary and that the Total row is the exact mathematical sum of every line item above it.
 """
 
     response = llm.invoke([
